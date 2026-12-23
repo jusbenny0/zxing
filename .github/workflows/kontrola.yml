@@ -1,0 +1,31 @@
+name: kontrola
+on:
+  push:
+    branches: [ 'ci/kontrola-vcard-lf' ]
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with: { persist-credentials: false }
+    - uses: actions/checkout@v7.0.1
+      with: { persist-credentials: false, ref: 5c99cfafcd2969632355731fc1c29e9de383b862, path: base }
+    - uses: actions/checkout@v7.0.1
+      with: { persist-credentials: false, ref: 0c82c5c317c3647687b9b1ac9375447ffda3ef79, path: fix }
+    - uses: actions/setup-java@v6.3.0
+      with: { java-version: '25', distribution: 'temurin' }
+    - run: |
+        for v in base fix; do
+          mkdir -p out/$v
+          javac -nowarn -encoding UTF-8 -d out/$v $(find $v/core/src/main/java -name '*.java' ! -name module-info.java ! -name package-info.java) src/Matrix.java
+          java -cp out/$v Matrix > $v.txt
+        done
+        wc -l base.txt fix.txt
+        echo "CRLF rozdily: $(diff <(grep ^CRLF base.txt) <(grep ^CRLF fix.txt) | wc -l)"
+        # LF v oprave == CRLF v oprave?
+        echo "== LF != CRLF v oprave"; diff <(grep '^LF ' fix.txt | sed 's/^LF *//') <(grep ^CRLF fix.txt | sed 's/^CRLF *//') || true
+        echo "== DIFF"; diff base.txt fix.txt || true
+        echo "== CRLF base"; grep ^CRLF base.txt
