@@ -133,6 +133,16 @@ public final class AddressBookParsedResultTestCase extends Assert {
   }
 
   @Test
+  public void testVCardFoldedLines() {
+    for (String newline : new String[] {"\r\n", "\n"}) {
+      doTest("BEGIN:VCARD" + newline + "URL:https://example.com/a" + newline + " bc" + newline +
+             "NOTE:foo" + newline + "\t bar" + newline + "TEL:555" + newline + "END:VCARD",
+             null, null, null, null, null, new String[] {"555"}, new String[] {null}, null,
+             new String[] {"https://example.com/abc"}, null, "foo bar");
+    }
+  }
+
+  @Test
   public void testVCardValueURI() {
     doTest("BEGIN:VCARD\r\nTEL;VALUE=uri:tel:+1-555-555-1212\r\nEND:VCARD",
         null, null, null, null, null, new String[] { "+1-555-555-1212" }, new String[] { null },
