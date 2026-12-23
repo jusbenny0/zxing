@@ -160,6 +160,12 @@ public final class CalendarParsedResultTestCase extends Assert {
         "DESCRIPTION:This is a test\r\n\t with a continuation\r\n" +        
         "END:VEVENT\r\nEND:VCALENDAR",
         "This is a test with a continuation", null, null, "20080504T123456Z", null);
+    doTest(
+        "BEGIN:VCALENDAR\nBEGIN:VEVENT\n" +
+        "DTSTART:20080504T123456Z\n" +
+        "DESCRIPTION:This is a test\n\t with a continuation\n" +
+        "END:VEVENT\nEND:VCALENDAR",
+        "This is a test with a continuation", null, null, "20080504T123456Z", null);
   }
 
   @Test

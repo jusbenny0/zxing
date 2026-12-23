@@ -38,7 +38,7 @@ public final class VCardResultParser extends ResultParser {
 
   private static final Pattern BEGIN_VCARD = Pattern.compile("BEGIN:VCARD", Pattern.CASE_INSENSITIVE);
   private static final Pattern VCARD_LIKE_DATE = Pattern.compile("\\d{4}-?\\d{2}-?\\d{2}");
-  private static final Pattern CR_LF_SPACE_TAB = Pattern.compile("\r\n[ \t]");
+  private static final Pattern CR_LF_SPACE_TAB = Pattern.compile("\r?\n[ \t]");
   private static final Pattern VCARD_ESCAPES = Pattern.compile("\\\\([,;\\\\nN])");
   private static final Pattern VCARD_ESCAPES_OR_SEMICOLONS = Pattern.compile("\\\\([,;\\\\nN])|;+");
   private static final Pattern EQUALS = Pattern.compile("=");
